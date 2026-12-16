@@ -2,6 +2,9 @@
 import os
 import requests
 from dotenv import load_dotenv
+import time
+
+start = time.time()
 
 load_dotenv()
 
@@ -13,7 +16,7 @@ messages = [
     
     {
         "role": "system", 
-        "content": "You are a helpful AI assistant your name is qwen3:0.6b. Provide short and clear answers."
+        "content": "You are a helpful AI assistant. Provide short and clear answers."
      },
 ]
 
@@ -32,18 +35,24 @@ while True:
     payload = {
         'model': MODEL,
         'messages': messages,
-        'stream': False
+        'think': True,
+        "options": {
+                "num_predict": 600,   
+                "temperature": 0.2 
+            },
+        'stream': False,
+    
     }
 
     try:
-        response = requests.post(CHAT_URL, json=payload, timeout=120)
+        print(f'\n🤖 AI IS THINKING Please Wait....🤖')
+        response = requests.post(CHAT_URL, json=payload, timeout=600)
         response.raise_for_status()
         data = response.json()
-
+        
         assistent_reply = data['message']['content']
 
-        print(f'\n 🤖 AI Reply: {assistent_reply}\n \n')
-
+        print(f'\n🤖 AI Reply: {assistent_reply}\n \n')
         messages.append({"role": "assistent", "content": assistent_reply})
     except:
         print("\n🤖 Sorry AI can't handle your request right now please try again later....")
