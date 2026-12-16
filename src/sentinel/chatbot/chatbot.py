@@ -55,4 +55,4 @@ while True:
         print(f'\n🤖 AI Reply: {assistent_reply}\n \n')
         messages.append({"role": "assistent", "content": assistent_reply})
     except:
-        print("\n🤖 Sorry AI can't handle your request right now please try again later....")
+        print("\n🤖 Sorry AI can't handle your request right now please try again later....\n")
